@@ -48,87 +48,115 @@ body {
   display: block;
 }
 
-/* Profile Container: three columns: photo, main info, contact info */
+/* Homepage introduction */
+.profile {
+  --ink: #1e323c;
+  --accent: #175d61;
+  --muted: #50636a;
+  --rule: #c9d4d2;
+  color: var(--ink);
+  line-height: 1.6;
+  border-top: 2px solid var(--accent);
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+  margin-bottom: 1rem;
+}
+
 .profile-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px; /* Increase gap for bigger space between columns */
-  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: clamp(9rem, 18vw, 13rem) minmax(0, 1fr);
+  grid-template-areas: "portrait identity" "portrait bio";
+  gap: 1.2rem clamp(1.75rem, 4.5vw, 3.75rem);
+  align-items: start;
 }
 
-.profile-image {
-  flex-shrink: 0;
+.profile-image { grid-area: portrait; margin: 0; }
+.profile-image img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.profile-image figcaption { margin-top: 0.55rem; color: var(--muted); font-size: 0.85rem; }
+.profile-info { grid-area: identity; }
+.profile-info h1 {
+  margin: 0 0 0.55rem;
+  color: var(--ink);
+  font: normal clamp(2.35rem, 5vw, 3.9rem)/1.06 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
 }
-.profile-image img {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 8px;
+.profile-degree {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 0.41em;
+  letter-spacing: 0;
 }
-
-.profile-info {
-  flex-grow: 1; /* Middle column expands */
+.profile-info p { margin: 0; line-height: 1.45; }
+.profile-role { color: var(--accent); font-weight: bold; }
+.profile-affiliation { color: var(--muted); }
+.profile-bio { grid-area: bio; max-width: 64ch; }
+.profile-bio p { margin: 0 0 0.75rem; line-height: 1.6; }
+.profile-bio .profile-lead {
+  font: normal clamp(1.35rem, 2.35vw, 1.75rem)/1.35 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.012em;
 }
+.profile a { color: var(--accent); text-decoration-color: #91adaa; text-underline-offset: 0.19em; }
+.profile a:hover { text-decoration-color: currentColor; }
+.profile :is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.profile-bio summary {
+  width: fit-content;
+  padding: 0.55rem 0.2rem 0.55rem 0;
+  color: var(--accent);
+  font-weight: bold;
+  cursor: pointer;
+}
+.profile-bio summary:hover { text-decoration: underline; text-underline-offset: 0.19em; }
+.profile-expanded { margin-top: 0.1rem; border-left: 2px solid var(--rule); padding-left: 1rem; }
+.profile-expanded p:last-child { margin-bottom: 0; }
+.profile-office { font-size: 0.9rem; color: var(--muted); }
 
 .profile-contact {
-  flex-shrink: 0;
-  text-align: left;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.45rem;
+  margin-top: 1.55rem;
+  padding: 0.65rem 0;
+  border-block: 1px solid var(--rule);
+  font-size: 0.95rem;
+  font-style: normal;
 }
-
-/* Name and Title */
-.profile-info h1 {
+.profile-contact a { padding-block: 0.25rem; overflow-wrap: anywhere; }
+.profile-history h2 {
+  display: block;
+  margin: 1.35rem 0 0.9rem;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font: normal 1.35rem/1.3 Georgia, "Times New Roman", serif;
+}
+.profile-milestones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
   margin: 0;
-  font-size: 1.8em;
-  color: #2c3e50;
+  padding: 0;
 }
-.profile-info h2 {
-  margin: 5px 0 10px;
-  font-size: 1.2em;
-  color: #7f8c8d;
-}
+.profile-milestones li { margin: 0; padding-left: 0.8rem; border-left: 2px solid var(--rule); line-height: 1.45; }
+.profile-year { display: block; color: var(--accent); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.profile-milestones strong { display: block; margin-block: 0.15rem 0.06rem; }
+.profile-place { display: block; color: var(--muted); font-size: 0.88rem; }
 
-.contact-icon {
-  width: 22px;
-  height: 22px;
-  vertical-align: left;  /* Aligns icon with text */
-  margin-right: 5px;       /* Space between icon and text */
+@media (max-width: 45rem) {
+  .profile-milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-/* Container to ensure left alignment */
-.contact-container {
-  text-align: left; /* Aligns contents to the left */
-  margin-top: 10px; /* Optional spacing above */
-}
-
-/* Each row: icon + text */
-.contact-item {
-  display: flex;        /* Places icon and text side by side */
-  align-items: left;  /* Vertically centers the icon with text */
-  margin-bottom: 10px;   /* Spacing between rows */
-}
-
-/* Icon size & spacing */
-.contact-item img {
-  width: 20px;
-  height: 20px;
-  margin-right: 5px;
-}
-
-/* A simple "View Site" button style */
-.view-site-btn {
-  background-color: #2980B9;
-  color: #fff;
-  border: none;
-  padding: 10px 16px;
-  font-size: 14px;
-  border-radius: 4px;
-  cursor: pointer;
-  margin-top: 10px;
-}
-.view-site-btn:hover {
-  background-color: #1f5f80;
+@media (max-width: 38rem) {
+  .navbar { display: flex; flex-wrap: wrap; gap: 0.15rem; padding: 0.45rem 0.6rem; }
+  .navbar a { margin: 0; padding: 0.5rem 0.55rem; }
+  .profile-container {
+    grid-template-columns: clamp(4.6rem, 20vw, 7rem) minmax(0, 1fr);
+    grid-template-areas: "portrait identity" "bio bio";
+    gap: 1.15rem 1rem;
+  }
+  .profile-info h1 { font-size: clamp(1.85rem, 7.4vw, 2.7rem); margin-bottom: 0.35rem; }
+  .profile-info p { font-size: 0.9rem; }
+  .profile-image figcaption { display: none; }
+  .profile-contact { margin-top: 1rem; column-gap: 1.1rem; }
 }
 
 /* Headings */
