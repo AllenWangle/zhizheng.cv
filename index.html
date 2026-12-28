@@ -1,246 +1,509 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
-  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
-<head>
-  <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/"/>
-  <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
-  <link rel="stylesheet" href="jemdoc.css" type="text/css"/>
-  <link rel="shortcut icon" href="favicon.ico"/>
-  <title>Zhizheng Wang</title>
-  <script>
-    function showSection(sectionId) {
-      // Hide all sections
-      var sections = document.getElementsByClassName("section");
-      for (var i = 0; i < sections.length; i++) {
-        sections[i].classList.remove("active");
-      }
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhizheng Wang · Research Homepage</title>
+<link rel="shortcut icon" href="favicon.ico">
+<style>:root { color-scheme:light; --ink:#20343c; --accent:#175d61; --muted:#50636a; --rule:#c9d4d2; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f6f8f7; color:var(--ink); font:1rem/1.58 "Helvetica Neue",Helvetica,Arial,sans-serif; }
+main { max-width:77rem; margin:clamp(0rem,3vw,2.5rem) auto; background:white; padding:clamp(1.1rem,4vw,3.4rem); border-top:3px solid var(--accent); }
+h1,h2,h3,p,figure,ol,ul { margin:0; }
+a { color:var(--accent); text-underline-offset:.19em; text-decoration-color:#8daead; }
+a:hover { text-decoration-color:currentColor; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.symbols { position:absolute; width:0; height:0; overflow:hidden; }
+.icon { display:inline-block; flex:none; width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.profile { display:grid; grid-template-columns:minmax(12rem,15rem) minmax(0,1fr); gap:clamp(2rem,5vw,4.5rem); align-items:start; }
+.profile figure img { width:100%; height:auto; display:block; border-radius:4px; }
+figcaption,.date,.profile-contact a,.switcher a,h2,.office { display:flex; align-items:center; gap:.5rem; }
+figcaption,.office,.affiliation { color:var(--muted); }
+figcaption { margin-top:.55rem; font-size:.88rem; }
+h1 { font:normal clamp(2.45rem,5vw,4rem)/1.06 Georgia,serif; letter-spacing:-.045em; }
+h1 .degree { font:inherit; letter-spacing:inherit; white-space:nowrap; }
+.role { color:var(--accent); font-weight:650; margin-top:.65rem; }
+.affiliation { font-size:.98rem; }
+.bio { max-width:72ch; margin-top:1.15rem; }
+.bio p+p { margin-top:.85rem; }
+.lead { font:normal clamp(1.27rem,2.1vw,1.62rem)/1.35 Georgia,serif; }
+.profile-contact { display:grid; gap:.24rem; font-style:normal; padding-block:.9rem; border-block:1px solid var(--rule); margin:1rem 0; }
+.profile-contact a { text-decoration:none; width:fit-content; max-width:100%; overflow-wrap:anywhere; font-size:.91rem; min-height:1.85rem; }
+.profile-contact a:hover { text-decoration:underline; }
+.office { align-items:flex-start; font-size:.84rem; line-height:1.55; }
+.office .icon { margin-top:.2rem; }
+.office strong,.office span,.timeline strong,.timeline small,.award-list span { display:block; }
+#education { margin:2.25rem 0; padding-top:1.45rem; border-top:1px solid var(--rule); }
+h2 { font:normal clamp(1.45rem,2.6vw,1.85rem)/1.3 Georgia,serif; }
+h2 .icon { color:var(--accent); width:1.42rem; }
+.timeline { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.2rem; list-style:none; padding:0; margin-top:1.1rem; }
+.timeline li { border-left:2px solid var(--rule); padding-left:.85rem; font-size:.91rem; line-height:1.45; }
+.date { color:var(--accent); font-size:.8rem; font-variant-numeric:tabular-nums; }
+.timeline strong { margin:.35rem 0 .12rem; font-size:1.05rem; }
+.timeline small { margin-top:.15rem; color:var(--muted); font-size:.8rem; }
+.switcher { display:flex; align-items:stretch; gap:clamp(.6rem,3vw,2rem); border-block:1px solid var(--rule); }
+.switcher a { padding:.8rem .12rem; border-bottom:3px solid transparent; text-decoration:none; color:var(--muted); font:normal clamp(1rem,2.4vw,1.55rem)/1.25 Georgia,serif; }
+.switcher a[aria-selected="true"] { border-color:var(--accent); color:var(--accent); }
+.switcher a:hover { color:var(--accent); }
+.switcher .icon { width:1.05rem; }
+.panel { padding-top:1rem; scroll-margin-top:1rem; }
+[hidden] { display:none !important; }
+.archive { border-top:1px solid var(--rule); padding-top:.75rem; font-size:.92rem; }
+.archive summary { color:var(--accent); cursor:pointer; width:fit-content; }
+.archive h3 { font-size:1rem; margin:1rem 0 .25rem; }
+.archive ul { padding-left:1.25rem; }
+.archive li+li { margin-top:.4rem; }
+.award-list { list-style:none; padding:0; }
+.award-list li { display:flex; gap:1.3rem; padding:.85rem 0; border-bottom:1px solid var(--rule); }
+.award-list time { color:var(--accent); font-variant-numeric:tabular-nums; }
+.award-list span { font-size:.88rem; color:var(--muted); }
+@media (max-width:46rem) {
+  .profile { grid-template-columns:minmax(9rem,11rem) minmax(0,1fr); gap:1.5rem; }
+  .timeline { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:38rem) {
+  main { margin:0 auto; }
+  .profile { grid-template-columns:clamp(5rem,22vw,7rem) 1fr; gap:1.2rem 1rem; }
+  .rail,.profile-copy { display:contents; }
+  .profile figure { grid-column:1; grid-row:1; }
+  .profile header { grid-column:2; grid-row:1; align-self:center; }
+  h1 { font-size:clamp(1.75rem,7vw,2.5rem); }
+  figcaption { font-size:.7rem; gap:.2rem; }
+  .bio,.contact { grid-column:1/-1; margin:0; }
+  .bio { grid-row:2; }
+  .contact { grid-row:3; }
+  .profile-contact { display:flex; flex-wrap:wrap; gap:.25rem 1rem; margin:0 0 .65rem; }
+  .role,.affiliation { font-size:.86rem; }
+  .switcher a { flex:1; }
+}
+@media (max-width:22rem) { .timeline { gap:.9rem .5rem; } .date { align-items:flex-start; } }
 
-      // Show the selected section
-      document.getElementById(sectionId).classList.add("active");
+.publication-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1.4rem 0.85rem;
+  list-style: none;
+  margin: 1rem 0 2.25rem;
+  padding: 0;
+}
+.publication {
+  --paper-ink: #245f63;
+  --paper-tint: #eaf3f0;
+  --paper-angle: -1.4deg;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.2rem;
+  margin: 0;
+  min-width: 0;
+}
+.publication--cgsa { --paper-ink: #455e3b; --paper-tint: #f0f3e9; --paper-angle: 1deg; }
+.publication--cldne { --paper-ink: #7a4934; --paper-tint: #faf0e8; --paper-angle: -1deg; }
+.publication--longtne { --paper-ink: #405779; --paper-tint: #edf1f8; --paper-angle: 1.4deg; }
+.publication--semne { --paper-ink: #6a4a6d; --paper-tint: #f5edf4; --paper-angle: -0.8deg; }
+.paper-cover {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 18rem;
+  padding: 0.9rem;
+  border: 1px solid #c7cfce;
+  border-top: 3px solid var(--paper-ink);
+  border-radius: 2px;
+  background: linear-gradient(155deg, #fff 34%, var(--paper-tint));
+  box-shadow: 0 3px 7px #243b4114;
+  color: #20333a;
+  text-decoration: none;
+}
+.paper-imprint, .paper-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--paper-ink);
+}
+.paper-imprint {
+  font: 600 0.76rem/1.3 Georgia, serif;
+  border-bottom: 1px solid #cbd4d2;
+  padding-bottom: 0.6rem;
+}
+.paper-title {
+  margin: 0.9rem 0 0.55rem;
+  font: 600 clamp(1.07rem, 1.45vw, 1.32rem)/1.17 Georgia, serif;
+}
+.paper-authors { font-size: 0.76rem; line-height: 1.42; color: #49585d; }
+.paper-illustration {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  margin-top: auto;
+  padding-top: 0.8rem;
+  color: var(--paper-ink);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.paper-footer {
+  border-top: 1px solid #cbd4d2;
+  padding-top: 0.5rem;
+  font: 600 0.85rem/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.paper-resources { display: flex; flex-wrap: wrap; gap: 0 0.85rem; padding: 0.3rem 0.15rem 0; }
+.paper-resources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  color: var(--paper-ink);
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+.paper-resources svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.paper-resources a:hover, .paper-cover:hover .paper-title { text-decoration: underline; }
+.publication a:focus-visible { outline: 3px solid var(--paper-ink); outline-offset: 3px; }
+@media (hover: hover) and (min-width: 42rem) and (prefers-reduced-motion: no-preference) {
+  .paper-cover {
+    transform: rotate(var(--paper-angle));
+    transform-origin: 50% 90%;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .paper-cover:is(:hover, :focus-visible) {
+    transform: translateY(-0.4rem) rotate(0deg);
+    box-shadow: 0 8px 16px #243b4129;
+  }
+}
 
-      // Update active tab styling
-      var tabs = document.getElementsByClassName("tablink");
-      for (var j = 0; j < tabs.length; j++) {
-        tabs[j].classList.remove("active");
-      }
-      document.getElementById(sectionId + "-tab").classList.add("active");
+.topics { margin-top:1.55rem; }
+.topics h2 { font:600 .98rem/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif; }
+.topic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; list-style:none; padding:0; margin-top:.65rem; }
+.topic-card { display:flex; align-items:center; gap:.65rem; height:100%; padding:.65rem; border:1px solid #d6dfdd; border-radius:5px; color:var(--area-ink); text-decoration:none; }
+.topic-card:hover, .topic-card:focus-visible { border-color:var(--area-ink); background:var(--area-wash); }
+.topic-emblem { flex:none; display:grid; place-items:center; width:2.35rem; height:2.35rem; border-radius:9px; background:var(--area-wash); color:var(--area-ink); }
+.topic-emblem .icon { width:1.55rem; height:1.55rem; }
+.topic-name { display:block; color:var(--ink); font-size:.88rem; font-weight:600; line-height:1.3; }
+.topic-meta { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; margin-top:.2rem; font-size:.76rem; line-height:1.3; }
+.focus-flag { display:inline-flex; align-items:center; gap:.18rem; font-weight:600; color:#795020; }
+.focus-flag img { width:1rem; height:1rem; object-fit:contain; border-radius:2px; }
+.area-agents { --area-ink:#195d60; --area-wash:#eaf4f1; }
+.area-training { --area-ink:#43558b; --area-wash:#edf0fa; }
+.area-graphs { --area-ink:#704b73; --area-wash:#f4edf5; }
+.area-continual { --area-ink:#785032; --area-wash:#f8f0e9; }
+.publication--deeper { --paper-ink:#385781; --paper-tint:#eaf2f9; --paper-angle:-.7deg; }
+#publications .publication-shelf { grid-template-columns:repeat(3,minmax(0,1fr)); margin:.9rem 0 1.5rem; gap:.8rem 1.05rem; }
+#publications .paper-cover { min-height:15rem; }
+.pub-group h3 { font:normal 1.28rem/1.4 Georgia,serif; margin:0; }
+.switcher { flex-wrap:wrap; }
+.switcher a { flex:0 1 auto; }
+.workflow { border:1px solid var(--rule); border-top:3px solid var(--area-ink); border-radius:4px; padding:clamp(.9rem,2.5vw,1.55rem); margin:0 0 1.1rem; scroll-margin-top:1rem; }
+.flow-heading { display:flex; align-items:center; gap:.65rem; }
+.flow-heading h3 { font:normal clamp(1.18rem,2.1vw,1.5rem)/1.3 Georgia,serif; margin:0; }
+.flow-question { margin:.55rem 0 1rem; color:var(--muted); }
+.flow-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; padding:0; list-style:none; }
+.flow-steps li { position:relative; padding:.8rem; background:var(--area-wash); border-radius:4px; }
+.flow-steps li+li::before { content:""; position:absolute; top:50%; left:-1.07rem; width:.45rem; height:.45rem; border-top:2px solid var(--area-ink); border-right:2px solid var(--area-ink); transform:translateY(-50%) rotate(45deg); }
+.flow-steps small { display:block; color:var(--area-ink); font-size:.72rem; font-weight:650; letter-spacing:.07em; text-transform:uppercase; }
+.flow-steps strong { display:block; font-size:1rem; margin:.28rem 0; }
+.flow-steps p,.work-examples { font-size:.89rem; line-height:1.48; }
+.work-examples { margin:.8rem 0 0; }
+@media(max-width:44rem) {
+  .topic-grid { grid-template-columns:1fr; }
+  .switcher { gap:0 .8rem; }
+  .flow-steps { grid-template-columns:1fr; gap:1.25rem; }
+  .flow-steps li+li::before { top:-.95rem; left:1.25rem; transform:rotate(135deg); }
+  #publications .publication-shelf { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:33rem) {
+  #publications .publication-shelf { grid-template-columns:1fr; }
+  #publications .paper-cover { min-height:12rem; }
+  .switcher { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.3rem; }
+  .switcher a { align-items:center; justify-content:center; text-align:center; flex-direction:column; font-size:1rem; gap:.3rem; }
+}
+
+
+/* Concept figures and their publication margins */
+.scholar-row { border-top:1px solid var(--rule); padding-top:.85rem; }
+.scholar-row a { display:inline-flex; align-items:center; gap:.45rem; }
+.workflow { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(12rem,1fr); gap:clamp(1rem,3vw,2.4rem); align-items:center; }
+.concept-body { min-width:0; }
+.concept-body h3 { margin:0; font:normal clamp(1.28rem,2.3vw,1.65rem)/1.18 Georgia,serif; }
+.concept-question { margin:.4rem 0 .75rem; color:var(--muted); }
+.concept-diagram svg { display:block; width:100%; height:auto; max-width:40rem; margin-inline:auto; color:var(--area-ink); background:var(--area-wash); border-radius:5px; }
+.concept-diagram figcaption { display:block; margin:.6rem 0 0; font-size:.91rem; line-height:1.5; color:var(--ink); }
+.concept-diagram text { font:600 16px system-ui,sans-serif; text-anchor:middle; fill:var(--ink); }
+.concept-diagram .edge-label { font:500 14px system-ui,sans-serif; fill:var(--area-ink); }
+.concept-node rect { fill:white; stroke:var(--area-ink); stroke-width:1.25; }
+.concept-node.primary rect { fill:var(--area-ink); }
+.concept-node.primary text { fill:white; }
+.concept-diagram .edge,.concept-diagram .network path { fill:none; stroke:currentColor; stroke-width:1.8; }
+.concept-diagram .dashed,.concept-diagram .new-link path { stroke-dasharray:4 3; }
+.concept-diagram .network circle { fill:var(--area-ink); stroke:var(--area-wash); stroke-width:2; }
+.concept-diagram .new-link circle { fill:white; stroke:var(--area-ink); }
+.paper-rail { border-inline-start:1px solid var(--rule); padding-inline-start:clamp(1rem,2vw,1.6rem); }
+.paper-rail h4 { margin:0 0 .55rem; font-size:.81rem; color:var(--muted); }
+.paper-rail ul { margin:0; padding:0; list-style:none; }
+.paper-rail li+li { margin-top:.65rem; }
+.paper-rail a { color:var(--area-ink); font-weight:650; }
+.paper-rail small { display:block; line-height:1.4; color:var(--muted); font-size:.8rem; }
+@media (max-width:45rem) {
+  .workflow { grid-template-columns:1fr; }
+  .paper-rail { padding:.65rem 0 0; border:0; border-top:1px solid var(--rule); }
+  .paper-rail ul { display:flex; flex-wrap:wrap; gap:.55rem 1.4rem; }
+  .paper-rail li+li { margin-top:0; }
+}
+@media (max-width:28rem) { .concept-diagram svg { width:calc(100% + .8rem); margin-inline:-.4rem; } }
+
+.workflow { align-items:start; }
+.paper-rail { align-self:center; }
+.research-plate { margin:.85rem 0 0; min-width:0; }
+.research-plate h4 { margin:0; padding:.75rem .85rem .35rem; background:var(--area-wash); border-radius:6px 6px 0 0; color:var(--area-ink); font:600 1rem/1.35 Georgia,serif; }
+.research-plate>svg { display:block; width:100%; height:auto; background:var(--area-wash); border-radius:0 0 6px 6px; }
+.research-plate figcaption { display:block; margin-top:.55rem; font-size:.87rem; line-height:1.52; color:var(--muted); }
+.research-plate text { fill:var(--ink); font-family:system-ui,sans-serif; }
+.research-plate .label { font-size:15px; }
+.research-plate .value { font-size:18px; font-weight:650; }
+.research-plate .small,.research-plate .tick,.research-plate .number { font-size:13px; }
+.research-plate .number { font-variant-numeric:tabular-nums; font-weight:600; }
+.entity-atlas { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; overflow:hidden; background:#dfd6e0; border:1px solid #dfd6e0; border-radius:0 0 6px 6px; }
+.atlas-item { display:grid; justify-items:center; gap:.25rem; padding:.65rem .2rem; background:#fcfafc; }
+.atlas-item svg { display:block; width:clamp(2rem,4vw,3rem); color:var(--area-ink); }
+.atlas-item span { color:var(--area-ink); font-size:.83rem; }
+.spectral-edges line { stroke:#9f8978; stroke-width:1.05; opacity:.65; }
+.spectral-points circle { fill:#804f30; stroke:#fff; stroke-width:1.15; }
+@media(max-width:30rem) {
+  .research-plate .label { font-size:16px; }
+  .research-plate .small,.research-plate .tick,.research-plate .number { font-size:14px; }
+}
+
+
+.agent-research { border:1px solid #c5d7d3; border-radius:8px; overflow:hidden; }
+.agent-research h4 { background:#eaf3ef; padding:.7rem 1rem; }
+.agent-scenes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:.75rem .6rem; margin:0; gap:.85rem; background:#fbfcfa; }
+.agent-scenes .scene { position:relative; min-width:0; padding:.15rem .28rem; margin:0; }
+.scene svg { width:100%; max-width:10rem; display:block; margin:0 auto .4rem; }
+.scene svg * { stroke-linecap:round; stroke-linejoin:round; }
+.scene .sheet { fill:#fff; stroke:#315b58; stroke-width:1.8; }
+.scene .token { fill:#cde2d8; stroke:#446a5b; stroke-width:1.8; }
+.scene .thread { fill:none; stroke:#9b6631; stroke-width:2.1; }
+.scene .ink { fill:none; stroke:#2a5554; stroke-width:2; }
+.scene .lens { stroke:#92602e; stroke-width:3; fill:#fcf5e6; fill-opacity:.65; }
+.agent-scenes .scene+.scene::before { content:""; width:.45rem; height:.45rem; border-top:1.5px solid #74998e; border-right:1.5px solid #74998e; position:absolute; left:-.75rem; top:2.3rem; transform:rotate(45deg); }
+.agent-scenes strong { display:block; font-size:.93rem; color:#264d46; }
+.agent-scenes p { margin:.2rem 0 0; font-size:.83rem; line-height:1.45; }
+.agent-research .revision { display:flex; gap:.6rem; align-items:center; margin:0; padding:.65rem .85rem; border-top:1px dashed #c6d7d3; background:#f0f6f1; color:#415e55; font-size:.81rem; line-height:1.45; }
+.revision svg { width:1.8rem; flex:none; fill:none; stroke:#597d6c; stroke-width:1.7; }
+@media(max-width:36rem){
+ .agent-scenes { grid-template-columns:1fr; gap:.45rem; }
+ .agent-scenes .scene { display:grid; grid-template-columns:4.9rem minmax(0,1fr); column-gap:.65rem; align-content:center; }
+ .scene svg { grid-column:1; grid-row:1/3; align-self:center; margin:0; }
+ .scene strong,.scene p { grid-column:2; }
+ .agent-scenes .scene+.scene::before { display:none; }
+ .agent-scenes .scene+.scene { border-top:1px solid #e1eae4; padding-top:.55rem; }
+}
+
+
+/* The bio provides one direct entry point to each research area. */
+.topics .topic-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+.topics .topic-card { position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:.65rem; padding:.8rem; background:linear-gradient(150deg,var(--area-wash),white 88%); border-color:#d6dfdd; border-top:2px solid var(--area-ink); border-radius:6px; }
+.topics .topic-card:hover,.topics .topic-card:focus-visible { background:var(--area-wash); border-color:var(--area-ink); }
+.topic-art { width:2.7rem; height:2.7rem; flex:none; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+.topic-art .sheet { fill:#fff; }
+.topic-art .tint,.topic-art .hull { fill:currentColor; fill-opacity:.14; }
+.topic-art .badge,.topic-art .dots { fill:currentColor; }
+.topic-art .guide { stroke-dasharray:2 3; opacity:.55; }
+.topic-art .white { stroke:white; stroke-width:2; }
+.topics .topic-name { font:600 1rem/1.25 Georgia,serif; }
+.topic-arrow { position:absolute; right:.65rem; top:.45rem; font-size:.9rem; color:var(--area-ink); }
+@media(max-width:50rem) {
+ .topics .topic-grid { grid-template-columns:1fr; }
+ .topics .topic-card { flex-direction:row; align-items:center; padding:.55rem 1.8rem .55rem .65rem; gap:.8rem; border-top-width:1px; border-left:3px solid var(--area-ink); }
+ .topics .topic-art { width:2.2rem; height:2.2rem; }
+ .topic-arrow { top:50%; transform:translateY(-50%); }
+}
+
+</style></head>
+<body><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol><symbol id="icon-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 5 12 0v-6m4-2v7"/></symbol><symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5V17m0-10v.4m4 9.6v-6.5m0 2.3c1.8-3.8 5.1-3.1 5.1.2v4"/></symbol><symbol id="icon-x" viewBox="0 0 24 24"><path d="m4 4 12 16h4L8 4H4Zm15 0-5.7 6.7M5 20l5.9-6.9"/></symbol><symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="icon-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9v1m6-1v1m-6 3v1m6-1v1m-4 7v-4h2v4"/></symbol><symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></symbol><symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 4-2 2 2 1-6m2-1 3 7-4-2"/></symbol><symbol id="icon-research" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 20q-.5 1 1 1h14q1.5 0 1-1l-6-10V3M7 16h10"/></symbol><symbol id="icon-agents" viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="4"/><path d="M10 3v3m-3 7h.01m6-3h.01M6.5 10h.01M8 14h4m8-4v6m-3-3h6"/></symbol><symbol id="icon-training" viewBox="0 0 24 24"><path d="M4 17v-6m5 6v-4m5 4V9m5 8V6"/><path d="M4 7c3-4 9-5 13-2m0-3v3h-3M20 19c-4 3-10 4-14 1m0 3v-3h3"/></symbol><symbol id="icon-graphs" viewBox="0 0 24 24"><path d="m5 6 7 5 7-6m-7 6 7 7m-7-7-7 8"/><rect x="2" y="3" width="5" height="5" rx="1"/><circle cx="19" cy="5" r="2.5"/><circle cx="12" cy="11" r="2.5"/><path d="m19 15 3 5h-6Z"/><circle cx="5" cy="19" r="2.4"/></symbol><symbol id="icon-continual" viewBox="0 0 24 24"><path d="m3 15 5-6 5 4 7-8m-5 0h5v5"/><path d="M20 15a8.5 8.5 0 0 1-14 4m0 3v-3h3"/><circle cx="8" cy="9" r="1.5"/><circle cx="13" cy="13" r="1.5"/></symbol><symbol id="icon-areas" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M12 7v4m-7 4v-4h14v4"/><rect x="2" y="15" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/></symbol></defs></svg><main id="home">
+<section class="profile" aria-labelledby="name">
+<div class="rail"><figure><img src="photos/zhizheng.jpg" alt="Portrait of Zhizheng Wang" width="3486" height="4472"><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-pin"/></svg>Bethesda, Maryland</figcaption></figure>
+<aside class="contact"><address class="profile-contact" aria-label="Contact and academic profiles">
+      <a href="mailto:zhizheng.wang@nih.gov"><svg class="icon" aria-hidden="true" focusable="false" viewbox="0 0 24 24"><use href="#icon-mail"></use></svg>zhizheng.wang@nih.gov</a>
+      <a href="https://scholar.google.com/citations?user=2lyIfFYAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false" viewbox="0 0 24 24"><use href="#icon-cap"></use></svg>Google Scholar</a>
+      <a href="https://www.linkedin.com/in/zhizheng-wang-004071310/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false" viewbox="0 0 24 24"><use href="#icon-linkedin"></use></svg>LinkedIn</a>
+      <a href="https://x.com/Zhizh_wang" target="_blank" rel="noopener" aria-label="Zhizheng Wang on X"><svg class="icon" aria-hidden="true" focusable="false" viewbox="0 0 24 24"><use href="#icon-x"></use></svg>X</a>
+    </address><div class="office"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-building"/></svg><div><strong>Office</strong><span>Building 38A, 9S912F<br>9000 Rockville Pike<br>Bethesda, MD 20892</span></div></div></aside></div>
+<div class="profile-copy"><header><h1 id="name">Zhizheng Wang <span class="degree">Ph.D.</span></h1><div class="role">Postdoctoral Visiting Fellow</div><div class="affiliation">National Library of Medicine, National Institutes of Health</div></header>
+<div class="bio">
+<p>I joined the National Library of Medicine’s Division of Intramural Research in September 2023, where I work with <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/" target="_blank" rel="noopener noreferrer">Dr. Zhiyong Lu</a>. Our team developed <a href="https://www.nature.com/articles/s41592-025-02748-6" target="_blank" rel="noopener noreferrer">GeneAgent</a> to check model-generated explanations against curated biological databases. With <a href="https://doi.org/10.1093/bioinformatics/btag214" target="_blank" rel="noopener noreferrer">cGSA</a>, we ask which pathways are most relevant to a given disease or experiment. I also study reinforcement learning for biomedical language models, including <a href="https://psb.stanford.edu/psb-online/proceedings/psb26/wang_z.pdf" target="_blank" rel="noopener noreferrer">Gene-R1</a>, which trains smaller, open-source models to reason about gene sets.</p>
+<p>My background is in knowledge representation, reasoning, and data mining. At Dalian University of Technology, I earned my M.S. and Ph.D. in computer science and technology. <a href="https://faculty.dlut.edu.cn/sunyuan/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">Prof. Yuanyuan Sun</a> and <a href="https://faculty.dlut.edu.cn/linhongfei/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">Prof. Hongfei Lin</a> advised my doctoral work in the DUTIR lab. <a href="https://ieeexplore.ieee.org/document/9330793" target="_blank" rel="noopener noreferrer">SemNE</a> uses semantic networks to predict related facts. In my work on changing networks, <a href="https://ieeexplore.ieee.org/document/10499709" target="_blank" rel="noopener noreferrer">LongTNE</a> models long-range dependencies, while <a href="https://www.sciencedirect.com/science/article/pii/S0031320324008446" target="_blank" rel="noopener noreferrer">CLDNE</a> revisits earlier network structure as new data arrive.</p>
+<section class="topics" aria-labelledby="topics-title"><h2 id="topics-title">Current research topics</h2><ul class="topic-grid"><li class="area-agents"><a class="topic-card" href="#area-agents"><svg class="topic-art" viewBox="0 0 48 46" aria-hidden="true" focusable="false"><path class="tint" d="M6 12h24v27H6z"/><path class="sheet" d="M12 6h18l7 7v21H12z"/><path d="M29 6v9h8M17 20h11m-11 5h8"/><circle class="badge" cx="34" cy="32" r="8"/><path class="white" d="m30.5 32 2.3 2.4 4.5-5"/></svg><span class="topic-name">Agentic AI in Biomedical Research</span><span class="topic-arrow" aria-hidden="true">↗</span></a></li><li class="area-graphs"><a class="topic-card" href="#area-graphs"><svg class="topic-art" viewBox="0 0 48 46" aria-hidden="true" focusable="false"><path d="m10 12 14 9 13-10M24 21l10 14m-10-14L9 35"/><rect class="sheet" x="5" y="7" width="9" height="9" rx="2"/><path class="tint" d="m37 6 6 5-6 5-6-5z"/><circle class="badge" cx="24" cy="21" r="5.4"/><circle class="tint" cx="9" cy="35" r="4.3"/><rect class="sheet" x="30" y="31" width="8.5" height="8.5" rx="2"/></svg><span class="topic-name">Knowledge Graph Application</span><span class="topic-arrow" aria-hidden="true">↗</span></a></li><li class="area-continual"><a class="topic-card" href="#area-continual"><svg class="topic-art" viewBox="0 0 48 46" aria-hidden="true" focusable="false"><path d="M6 6v32h35"/><path class="guide" d="M10 31 19 22l6 2 10-14"/><ellipse class="hull" cx="16" cy="27" rx="9" ry="5.5" transform="rotate(-36 16 27)"/><ellipse class="hull" cx="33" cy="13" rx="9" ry="5.5" transform="rotate(-38 33 13)"/><g class="dots"><circle cx="12" cy="29" r="1.8"/><circle cx="17.5" cy="27" r="2"/><circle cx="19.5" cy="23.5" r="1.5"/><circle cx="29" cy="15.5" r="1.8"/><circle cx="34" cy="11" r="1.6"/><circle cx="36" cy="13.5" r="1.7"/></g></svg><span class="topic-name">Graph Representation Learning</span><span class="topic-arrow" aria-hidden="true">↗</span></a></li></ul></section></div></div>
+</section>
+<section id="education" aria-labelledby="education-title"><h2 id="education-title"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-cap"/></svg>Education &amp; Research</h2><ol class="timeline"><li><span class="date"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-cap"/></svg>Sep 2012 – Jun 2016</span><strong>B.S.</strong><span>Qingdao University of Technology</span><small>Computer Science and Technology</small></li><li><span class="date"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-cap"/></svg>Sep 2016 – Jun 2018</span><strong>M.S.</strong><span>Dalian University of Technology</span><small>Computer Science and Technology</small></li><li><span class="date"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-cap"/></svg>Sep 2018 – Jun 2023</span><strong>Ph.D.</strong><span>Dalian University of Technology</span><small>Computer Science and Technology</small></li><li><span class="date"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-research"/></svg>Sep 2023 – present</span><strong>Visiting Fellow</strong><span>National Library of Medicine</span><small>National Institutes of Health</small></li></ol></section>
+<section class="work" aria-label="Publications, research areas, and awards">
+<div class="switcher" aria-label="Research and recognition">
+<a href="#publications" id="papers-tab"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-book"/></svg>Selected Publications</a>
+<a href="#research-areas" id="areas-tab"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-areas"/></svg>Research Areas</a>
+<a href="#awards" id="awards-tab"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-award"/></svg>Honors and Awards</a>
+</div>
+<section class="panel" id="publications" aria-labelledby="papers-tab"><section class="pub-group" aria-label="Biomedical research"><h3>Biomedical research</h3><ul class="publication-shelf"><li class="publication publication--geneagent">
+        <a class="paper-cover" href="https://www.nature.com/articles/s41592-025-02748-6" target="_blank" rel="noopener noreferrer" aria-label="Read the full paper: GeneAgent: self-verification language agent for gene-set analysis using domain databases">
+          <span class="paper-imprint"><span>Nature Methods</span><span>2025</span></span>
+          <span class="paper-title">GeneAgent: self-verification language agent for gene-set analysis using domain databases</span>
+          <span class="paper-authors">Wang Z, Jin Q, Wei CH, Tian S, Lai PT, Zhu Q, Day CP, Ross C, Leaman R, Lu Z.</span>
+          <svg class="paper-illustration" viewbox="0 0 200 80" aria-hidden="true"><path d="M8 40h37m26 0h24m21 0c22 0 18-22 40-22h21m-61 22c22 0 18 22 40 22h21"></path><rect x="45" y="25" width="28" height="30" rx="4"></rect><path d="M52 34h13m-13 6h10m-10 6h12"></path><circle cx="106" cy="40" r="11"></circle><path d="m101 40 3 3 6-7"></path><g fill="currentColor"><circle cx="180" cy="18" r="4"></circle><circle cx="180" cy="62" r="4"></circle></g></svg>
+          <span class="paper-footer">GeneAgent <span aria-hidden="true">↗</span></span>
+        </a>
+        <div class="paper-resources">
+          <a href="https://www.nih.gov/news-events/news-releases/nih-researchers-develop-ai-agent-improves-accuracy-gene-set-analysis-leveraging-expert-curated-databases" target="_blank" rel="noopener noreferrer" aria-label="News for GeneAgent"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Zm13 3h3v9a2 2 0 0 1-2 2h-1M7 9h7m-7 4h3m2 0h2m-7 3h7"></path></svg>News</a>
+          <a href="https://github.com/ncbi-nlp/GeneAgent" target="_blank" rel="noopener noreferrer" aria-label="Code for GeneAgent"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"></path></svg>Code</a>
+        </div>
+      </li><li class="publication publication--cgsa">
+        <a class="paper-cover" href="https://doi.org/10.1093/bioinformatics/btag214" target="_blank" rel="noopener noreferrer" aria-label="Read the full paper: Knowledge-guided contextual gene set analysis with large language models">
+          <span class="paper-imprint"><span>Bioinformatics</span><span>2026</span></span>
+          <span class="paper-title">Knowledge-guided contextual gene set analysis with large language models</span>
+          <span class="paper-authors">Wang Z, Day CP, Wei CH, Jin Q, Leaman R, Yang Y, … &amp; Lu Z.</span>
+          <svg class="paper-illustration" viewbox="0 0 200 80" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="28" cy="29" r="4"></circle><circle cx="38" cy="21" r="3"></circle><circle cx="46" cy="32" r="5"></circle><circle cx="32" cy="40" r="3"></circle><circle cx="54" cy="51" r="4"></circle><circle cx="66" cy="45" r="3"></circle><circle cx="68" cy="58" r="5"></circle></g><path d="M12 28c5-18 37-22 47-4s-5 25-21 26-32-5-26-22ZM39 53c0-13 23-22 36-13s13 24-4 28-31-1-32-15Z" opacity=".5"></path><path d="M87 40h25m-6-5 6 5-6 5m19-24h55m-55 12h39m-39 12h49m-49 12h27"></path></svg>
+          <span class="paper-footer">cGSA <span aria-hidden="true">↗</span></span>
+        </a>
+        <div class="paper-resources">
+          <a href="https://github.com/ncbi-nlp/cGSA" target="_blank" rel="noopener noreferrer" aria-label="Code for cGSA"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"></path></svg>Code</a>
+        </div>
+      </li><li class="publication publication--deeper"><a class="paper-cover" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13317644/" target="_blank" rel="noopener noreferrer" aria-label="Read the full preprint: DeepER-Med: Advancing Deep Evidence-Based Research in Medicine Through Agentic AI">
+<span class="paper-imprint"><span>arXiv preprint</span><span>2026</span></span>
+<span class="paper-title">DeepER-Med: Advancing Deep Evidence-Based Research in Medicine Through Agentic AI</span><span class="paper-authors">Wang Z, Wei CH, Chan J, Leaman R, Day CP, Wu C, … Lu Z.</span>
+<svg class="paper-illustration" viewBox="0 0 200 80" aria-hidden="true"><circle cx="16" cy="40" r="6"/><path d="M22 40h12q7 0 7-8v-5q0-7 7-7h12M34 40h26m-26 0q7 0 7 8v5q0 7 7 7h12"/><g><rect x="61" y="13" width="32" height="14" rx="2"/><rect x="61" y="33" width="32" height="14" rx="2"/><rect x="61" y="53" width="32" height="14" rx="2"/></g><path d="m94 20 27 20m-27 0h27m-27 20 27-20h16"/><rect x="139" y="20" width="38" height="42" rx="3"/><path d="M147 31h22m-22 8h17m-17 8h13"/></svg>
+<span class="paper-footer">DeepER-Med <span aria-hidden="true">↗</span></span></a></li></ul></section><section class="pub-group" aria-label="Computer science"><h3>Computer science</h3><ul class="publication-shelf"><li class="publication publication--cldne">
+        <a class="paper-cover" href="https://www.sciencedirect.com/science/article/pii/S0031320324008446" target="_blank" rel="noopener noreferrer" aria-label="Read the full paper: Continual learning with high-order experience replay for dynamic network embedding">
+          <span class="paper-imprint"><span>Pattern Recognition</span><span>2025</span></span>
+          <span class="paper-title">Continual learning with high-order experience replay for dynamic network embedding</span>
+          <span class="paper-authors">Wang Z, Sun Y, Zhang X, Xu B, Yang Z, Lin H.</span>
+          <svg class="paper-illustration" viewbox="0 0 200 80" aria-hidden="true"><path d="m19 50 19-27 19 29-38-2m38 2 23-19 19 19m-61-29 42 10m34 14 23-29 22 32-45-3m23-29 35 4 10 27-23 1"></path><g fill="currentColor"><circle cx="19" cy="50" r="3"></circle><circle cx="38" cy="23" r="3"></circle><circle cx="57" cy="52" r="3"></circle><circle cx="80" cy="33" r="3"></circle><circle cx="99" cy="52" r="3"></circle><circle cx="114" cy="47" r="3"></circle><circle cx="137" cy="18" r="3"></circle><circle cx="159" cy="50" r="3"></circle><circle cx="172" cy="22" r="3"></circle><circle cx="182" cy="49" r="3"></circle></g><path d="M142 58c-27 18-64 17-89 4m4 8-5-8 9-1" stroke-dasharray="3 3"></path></svg>
+          <span class="paper-footer">CLDNE <span aria-hidden="true">↗</span></span>
+        </a>
+      </li><li class="publication publication--longtne">
+        <a class="paper-cover" href="https://ieeexplore.ieee.org/document/10499709" target="_blank" rel="noopener noreferrer" aria-label="Read the full paper: Temporal Network Embedding Enhanced With Long-Range Dynamics and Self-Supervised Learning">
+          <span class="paper-imprint"><span>IEEE Transactions on Neural Networks and Learning Systems</span><span>2024</span></span>
+          <span class="paper-title">Temporal Network Embedding Enhanced With Long-Range Dynamics and Self-Supervised Learning</span>
+          <span class="paper-authors">Wang Z, Sun Y, Yang Z, Yang L, Lin H.</span>
+          <svg class="paper-illustration" viewbox="0 0 200 80" aria-hidden="true"><path d="M14 57h172m-158-10 32-27 29 24 36-29 43 19m-140 13c38 16 98-49 140-13"></path><g fill="currentColor"><circle cx="28" cy="47" r="3.5"></circle><path d="M28 54v7"></path><circle cx="60" cy="20" r="3.5"></circle><path d="M60 54v7"></path><circle cx="89" cy="44" r="3.5"></circle><path d="M89 54v7"></path><circle cx="125" cy="15" r="3.5"></circle><path d="M125 54v7"></path><circle cx="168" cy="34" r="3.5"></circle><path d="M168 54v7"></path></g></svg>
+          <span class="paper-footer">LongTNE <span aria-hidden="true">↗</span></span>
+        </a>
+        <div class="paper-resources">
+          <a href="https://github.com/AllenWangle/LongTNE" target="_blank" rel="noopener noreferrer" aria-label="Code for LongTNE"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"></path></svg>Code</a>
+        </div>
+      </li><li class="publication publication--semne">
+        <a class="paper-cover" href="https://ieeexplore.ieee.org/document/9330793" target="_blank" rel="noopener noreferrer" aria-label="Read the full paper: A semantic network encoder for associated fact prediction">
+          <span class="paper-imprint"><span>IEEE Transactions on Knowledge and Data Engineering</span><span>2021</span></span>
+          <span class="paper-title">A semantic network encoder for associated fact prediction</span>
+          <span class="paper-authors">Wang Z, Sun Y, Hu X, Zhao J, Yang Z, Lin H.</span>
+          <svg class="paper-illustration" viewbox="0 0 200 80" aria-hidden="true"><path d="m26 44 35-25 39 20-37 25-37-20m35-25 2 45m37-25 41-18 32 30-42 10-31-22m41-18-10 40"></path><path stroke-dasharray="3 4" d="m63 64 78-43"></path><g fill="currentColor"><circle cx="26" cy="44" r="4"></circle><circle cx="61" cy="19" r="4"></circle><circle cx="100" cy="39" r="4"></circle><circle cx="63" cy="64" r="4"></circle><circle cx="141" cy="21" r="4"></circle><circle cx="173" cy="51" r="4"></circle><circle cx="131" cy="61" r="4"></circle></g></svg>
+          <span class="paper-footer">SemNE <span aria-hidden="true">↗</span></span>
+        </a>
+        <div class="paper-resources">
+          <a href="https://github.com/AllenWangle/SemNE" target="_blank" rel="noopener noreferrer" aria-label="Code for SemNE"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"></path></svg>Code</a>
+        </div>
+      </li></ul></section>
+<div class="scholar-row"><a href="https://scholar.google.com/citations?user=2lyIfFYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="More publications on Google Scholar">More publications <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="panel" id="research-areas" aria-labelledby="areas-tab"><h2 class="areas-fallback">Research Areas</h2><article class="workflow area-agents" id="area-agents" tabindex="-1"><div class="concept-body"><h3>Agentic AI in Biomedical Research</h3><p class="concept-question">How can AI agents investigate biomedical tasks and derive trustworthiness answers?</p><figure class="research-plate agent-research"><h4>From research question to evidence-backed answer</h4><ol class="agent-scenes"><li class="scene scene-0"><svg viewBox="0 0 134 88" aria-hidden="true"><g class="sheet"><path d="M20 18h36l10 10v45H20z"/><path d="M56 18v11h10"/></g><path class="ink" d="M30 40h23m-23 8h16m-16 8h20"/><path class="thread" d="M70 47h9q4 0 4-5V31h9m-9 16v14h9"/><rect class="token" x="93" y="21" width="28" height="19" rx="4"/><rect class="token" x="93" y="52" width="28" height="19" rx="4"/><path class="ink" d="M100 30h14m-14 31h14"/></svg><strong>Frame the question</strong><p>Separate the research question into claims that evidence can address.</p></li><li class="scene scene-1"><svg viewBox="0 0 134 88" aria-hidden="true"><g class="sheet"><path d="M12 25q14-5 27 1 13-6 27-1v39q-15-5-27 1-12-6-27-1z"/><path d="M39 26v39"/></g><path class="ink" d="M18 35h12m-12 8h12m17-8h12m-12 8h12"/><g class="token"><path d="M82 29h33v27c0 8-33 8-33 0z"/><ellipse cx="98.5" cy="29" rx="16.5" ry="6"/><path d="M82 40c0 8 33 8 33 0"/></g><g class="lens"><circle cx="75" cy="57" r="12"/><path d="m84 66 11 12"/></g></svg><strong>Gather evidence</strong><p>Consult papers, curated databases, or specialized tools suited to each claim.</p></li><li class="scene scene-2"><svg viewBox="0 0 134 88" aria-hidden="true"><g class="sheet"><path d="M25 15h69v59H25z"/></g><path class="ink" d="M35 27h37m-37 13h35m-35 13h28"/><path class="thread" d="M35 59h28"/><path class="ink" d="M77 37h-3v7h3m8-7h3v7h-3"/><circle class="token" cx="97" cy="61" r="15"/><path class="ink" d="m90 61 5 5 9-11"/></svg><strong>Check and synthesize</strong><p>Link supported claims to their sources and flag what remains uncertain.</p></li></ol>
+<figcaption class="revision"><svg viewBox="0 0 32 22" aria-hidden="true"><path d="M29 3v7a6 6 0 0 1-6 6H4m5-5-5 5 5 5"/></svg><span>If sources conflict, revisit the question or seek independent evidence before drawing a conclusion.</span></figcaption></figure></div><aside class="paper-rail" aria-label="Related publications for Agentic AI in Biomedical Research"><h4>Related publications</h4><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13317644/" target="_blank" rel="noopener noreferrer">DeepER-Med<span aria-hidden="true"> ↗</span></a><small>Evidence synthesis · arXiv, 2026</small></li><li><a href="https://www.nature.com/articles/s41592-025-02748-6" target="_blank" rel="noopener noreferrer">GeneAgent<span aria-hidden="true"> ↗</span></a><small>Gene-set verification · Nature Methods, 2025</small></li><li><a href="https://www.nature.com/articles/s41467-025-64430-x" target="_blank" rel="noopener noreferrer">AgentMD<span aria-hidden="true"> ↗</span></a><small>Clinical tool use · Nature Communications, 2025</small></li><li><a href="https://doi.org/10.1093/bioinformatics/btag214" target="_blank" rel="noopener noreferrer">cGSA<span aria-hidden="true"> ↗</span></a><small>Contextual gene-set analysis · Bioinformatics, 2026</small></li></ul></aside></article><article class="workflow area-graphs" id="area-graphs" tabindex="-1"><div class="concept-body"><h3>Knowledge Graph Application</h3><p class="concept-question">How can structured knowledge graphs help interpret biomedical research?</p><figure data-source="https://academic.oup.com/nar/article/52/W1/W540/7640526" class="research-plate plate-atlas"><h4>An atlas of biomedical entities</h4><div class="entity-atlas"><div class="atlas-item"><svg aria-hidden="true" viewBox="-4 -3 45 43"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 1c30 8 0 23 30 32M33 1C3 9 33 24 3 33M10 5h16M10 29h16M14 12h9m-9 10h9"/></g></svg><span>Gene / protein</span></div><div class="atlas-item"><svg aria-hidden="true" viewBox="-4 -3 45 43"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m1 15 8-6 9 5 1 11-9 5-9-5ZM18 14l9-6 8 5m-8-5V1m-2 8V2M4 17v6"/></g></svg><span>Chemical</span></div><div class="atlas-item"><svg aria-hidden="true" viewBox="-4 -3 45 43"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10c0-6 9-10 14-2 6-8 15-4 15 2 0 7-10 15-15 21C13 25 4 17 4 10Z"/><path d="M4 17h8l3-6 4 12 3-6h10"/></g></svg><span>Disease</span></div><div class="atlas-item"><svg aria-hidden="true" viewBox="-4 -3 45 43"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 33V22M18 24C5 24 3 15 3 11c10 0 15 5 15 13Zm0-5C18 7 25 4 33 3c0 10-5 16-15 16Z"/></g></svg><span>Species</span></div><div class="atlas-item"><svg aria-hidden="true" viewBox="-4 -3 45 43"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h31M3 30h31M7 5v8m8-8v8m8-8v8m8-8v8M7 22v8m8-8v8m16-8v8"/><path d="m23 17 4 5-4 5-4-5Z" fill="#d7bad9"/></g></svg><span>Genetic variant</span></div><div class="atlas-item"><svg aria-hidden="true" viewBox="-4 -3 45 43"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="17" cy="18" rx="15" ry="12" transform="rotate(-25 17 18)"/><ellipse cx="16" cy="18" rx="6" ry="5"/><path d="M8 14l2-2m12 10 2-2m-4-9h2"/></g></svg><span>Cell line</span></div></div></figure></div><aside class="paper-rail" aria-label="Related publications for Knowledge Graph Application"><h4>Related publications</h4><ul><li><a href="https://academic.oup.com/nar/article/52/W1/W540/7640526" target="_blank" rel="noopener noreferrer">PubTator 3.0<span aria-hidden="true"> ↗</span></a><small>Entities and relations · Nucleic Acids Research, 2024</small></li><li id="area-training"><a id="gene-r1-reference" href="https://psb.stanford.edu/psb-online/proceedings/psb26/wang_z.pdf" target="_blank" rel="noopener noreferrer">Gene-R1<span aria-hidden="true"> ↗</span></a><small>Gene-set reasoning · Pacific Symposium on Biocomputing, 2026</small></li><li><a href="https://doi.org/10.1038/s41746-026-03478-5" target="_blank" rel="noopener noreferrer">RepurposeAgent<span aria-hidden="true"> ↗</span></a><small>Graph-guided drug repurposing · npj Digital Medicine, 2026</small></li></ul></aside></article><article class="workflow area-continual" id="area-continual" tabindex="-1"><div class="concept-body"><h3>Graph Representation Learning</h3><p class="concept-question">How can network structure determine where nodes sit in a vector space?</p><figure data-source="https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.karate_club_graph.html" class="research-plate plate-spectral"><h4>A spectral embedding of a real network</h4><svg role="img" aria-labelledby="viz-spectral-title viz-spectral-desc" viewBox="0 0 460 242"><title id="viz-spectral-title">Spectral embedding of Zachary’s karate club</title><desc id="viz-spectral-desc">34 members and 78 observed ties. An animation moves nodes from a circle to positions calculated from the graph, keeping every edge fixed in identity.</desc><g class="spectral-edges"><line data-ends="0,1" x1="149.90" y1="81.39" x2="206.69" y2="17.50"/><line data-ends="0,2" x1="149.90" y1="81.39" x2="244.67" y2="60.63"/><line data-ends="0,3" x1="149.90" y1="81.39" x2="206.16" y2="28.78"/><line data-ends="0,4" x1="149.90" y1="81.39" x2="158.97" y2="183.91"/><line data-ends="0,5" x1="149.90" y1="81.39" x2="134.39" y2="224.50"/><line data-ends="0,6" x1="149.90" y1="81.39" x2="134.39" y2="224.50"/><line data-ends="0,7" x1="149.90" y1="81.39" x2="213.98" y2="50.51"/><line data-ends="0,8" x1="149.90" y1="81.39" x2="258.28" y2="111.19"/><line data-ends="0,10" x1="149.90" y1="81.39" x2="158.97" y2="183.91"/><line data-ends="0,11" x1="149.90" y1="81.39" x2="215.38" y2="110.53"/><line data-ends="0,12" x1="149.90" y1="81.39" x2="211.26" y2="75.67"/><line data-ends="0,13" x1="149.90" y1="81.39" x2="227.39" y2="62.86"/><line data-ends="0,17" x1="149.90" y1="81.39" x2="213.59" y2="79.18"/><line data-ends="0,19" x1="149.90" y1="81.39" x2="232.29" y2="93.45"/><line data-ends="0,21" x1="149.90" y1="81.39" x2="213.59" y2="79.18"/><line data-ends="0,31" x1="149.90" y1="81.39" x2="281.64" y2="160.67"/><line data-ends="1,2" x1="206.69" y1="17.50" x2="244.67" y2="60.63"/><line data-ends="1,3" x1="206.69" y1="17.50" x2="206.16" y2="28.78"/><line data-ends="1,7" x1="206.69" y1="17.50" x2="213.98" y2="50.51"/><line data-ends="1,13" x1="206.69" y1="17.50" x2="227.39" y2="62.86"/><line data-ends="1,17" x1="206.69" y1="17.50" x2="213.59" y2="79.18"/><line data-ends="1,19" x1="206.69" y1="17.50" x2="232.29" y2="93.45"/><line data-ends="1,21" x1="206.69" y1="17.50" x2="213.59" y2="79.18"/><line data-ends="1,30" x1="206.69" y1="17.50" x2="264.04" y2="108.06"/><line data-ends="2,3" x1="244.67" y1="60.63" x2="206.16" y2="28.78"/><line data-ends="2,7" x1="244.67" y1="60.63" x2="213.98" y2="50.51"/><line data-ends="2,8" x1="244.67" y1="60.63" x2="258.28" y2="111.19"/><line data-ends="2,9" x1="244.67" y1="60.63" x2="259.15" y2="112.57"/><line data-ends="2,13" x1="244.67" y1="60.63" x2="227.39" y2="62.86"/><line data-ends="2,27" x1="244.67" y1="60.63" x2="283.75" y2="149.75"/><line data-ends="2,28" x1="244.67" y1="60.63" x2="266.78" y2="126.46"/><line data-ends="2,32" x1="244.67" y1="60.63" x2="319.97" y2="161.22"/><line data-ends="3,7" x1="206.16" y1="28.78" x2="213.98" y2="50.51"/><line data-ends="3,12" x1="206.16" y1="28.78" x2="211.26" y2="75.67"/><line data-ends="3,13" x1="206.16" y1="28.78" x2="227.39" y2="62.86"/><line data-ends="4,6" x1="158.97" y1="183.91" x2="134.39" y2="224.50"/><line data-ends="4,10" x1="158.97" y1="183.91" x2="158.97" y2="183.91"/><line data-ends="5,6" x1="134.39" y1="224.50" x2="134.39" y2="224.50"/><line data-ends="5,10" x1="134.39" y1="224.50" x2="158.97" y2="183.91"/><line data-ends="5,16" x1="134.39" y1="224.50" x2="154.29" y2="223.69"/><line data-ends="6,16" x1="134.39" y1="224.50" x2="154.29" y2="223.69"/><line data-ends="8,30" x1="258.28" y1="111.19" x2="264.04" y2="108.06"/><line data-ends="8,32" x1="258.28" y1="111.19" x2="319.97" y2="161.22"/><line data-ends="8,33" x1="258.28" y1="111.19" x2="325.61" y2="154.92"/><line data-ends="9,33" x1="259.15" y1="112.57" x2="325.61" y2="154.92"/><line data-ends="13,33" x1="227.39" y1="62.86" x2="325.61" y2="154.92"/><line data-ends="14,32" x1="276.80" y1="143.16" x2="319.97" y2="161.22"/><line data-ends="14,33" x1="276.80" y1="143.16" x2="325.61" y2="154.92"/><line data-ends="15,32" x1="276.80" y1="143.16" x2="319.97" y2="161.22"/><line data-ends="15,33" x1="276.80" y1="143.16" x2="325.61" y2="154.92"/><line data-ends="18,32" x1="276.80" y1="143.16" x2="319.97" y2="161.22"/><line data-ends="18,33" x1="276.80" y1="143.16" x2="325.61" y2="154.92"/><line data-ends="19,33" x1="232.29" y1="93.45" x2="325.61" y2="154.92"/><line data-ends="20,32" x1="276.80" y1="143.16" x2="319.97" y2="161.22"/><line data-ends="20,33" x1="276.80" y1="143.16" x2="325.61" y2="154.92"/><line data-ends="22,32" x1="276.80" y1="143.16" x2="319.97" y2="161.22"/><line data-ends="22,33" x1="276.80" y1="143.16" x2="325.61" y2="154.92"/><line data-ends="23,25" x1="302.72" y1="175.07" x2="286.93" y2="175.93"/><line data-ends="23,27" x1="302.72" y1="175.07" x2="283.75" y2="149.75"/><line data-ends="23,29" x1="302.72" y1="175.07" x2="298.37" y2="166.95"/><line data-ends="23,32" x1="302.72" y1="175.07" x2="319.97" y2="161.22"/><line data-ends="23,33" x1="302.72" y1="175.07" x2="325.61" y2="154.92"/><line data-ends="24,25" x1="283.92" y1="170.37" x2="286.93" y2="175.93"/><line data-ends="24,27" x1="283.92" y1="170.37" x2="283.75" y2="149.75"/><line data-ends="24,31" x1="283.92" y1="170.37" x2="281.64" y2="160.67"/><line data-ends="25,31" x1="286.93" y1="175.93" x2="281.64" y2="160.67"/><line data-ends="26,29" x1="281.45" y1="153.33" x2="298.37" y2="166.95"/><line data-ends="26,33" x1="281.45" y1="153.33" x2="325.61" y2="154.92"/><line data-ends="27,33" x1="283.75" y1="149.75" x2="325.61" y2="154.92"/><line data-ends="28,31" x1="266.78" y1="126.46" x2="281.64" y2="160.67"/><line data-ends="28,33" x1="266.78" y1="126.46" x2="325.61" y2="154.92"/><line data-ends="29,32" x1="298.37" y1="166.95" x2="319.97" y2="161.22"/><line data-ends="29,33" x1="298.37" y1="166.95" x2="325.61" y2="154.92"/><line data-ends="30,32" x1="264.04" y1="108.06" x2="319.97" y2="161.22"/><line data-ends="30,33" x1="264.04" y1="108.06" x2="325.61" y2="154.92"/><line data-ends="31,32" x1="281.64" y1="160.67" x2="319.97" y2="161.22"/><line data-ends="31,33" x1="281.64" y1="160.67" x2="325.61" y2="154.92"/><line data-ends="32,33" x1="319.97" y1="161.22" x2="325.61" y2="154.92"/></g><g class="spectral-points"><circle data-positions="330.00,121.00,149.90,81.39" cx="149.90" cy="81.39" r="4.1"/><circle data-positions="328.30,139.37,206.69,17.50" cx="206.69" cy="17.50" r="4.1"/><circle data-positions="323.25,157.12,244.67,60.63" cx="244.67" cy="60.63" r="4.1"/><circle data-positions="315.02,173.64,206.16,28.78" cx="206.16" cy="28.78" r="4.1"/><circle data-positions="303.90,188.37,158.97,183.91" cx="158.97" cy="183.91" r="4.1"/><circle data-positions="290.26,200.80,134.39,224.50" cx="134.39" cy="224.50" r="4.1"/><circle data-positions="274.57,210.52,134.39,224.50" cx="134.39" cy="224.50" r="4.1"/><circle data-positions="257.37,217.18,213.98,50.51" cx="213.98" cy="50.51" r="4.1"/><circle data-positions="239.23,220.57,258.28,111.19" cx="258.28" cy="111.19" r="4.1"/><circle data-positions="220.77,220.57,259.15,112.57" cx="259.15" cy="112.57" r="4.1"/><circle data-positions="202.63,217.18,158.97,183.91" cx="158.97" cy="183.91" r="4.1"/><circle data-positions="185.43,210.52,215.38,110.53" cx="215.38" cy="110.53" r="4.1"/><circle data-positions="169.74,200.80,211.26,75.67" cx="211.26" cy="75.67" r="4.1"/><circle data-positions="156.10,188.37,227.39,62.86" cx="227.39" cy="62.86" r="4.1"/><circle data-positions="144.98,173.64,276.80,143.16" cx="276.80" cy="143.16" r="4.1"/><circle data-positions="136.75,157.12,276.80,143.16" cx="276.80" cy="143.16" r="4.1"/><circle data-positions="131.70,139.37,154.29,223.69" cx="154.29" cy="223.69" r="4.1"/><circle data-positions="130.00,121.00,213.59,79.18" cx="213.59" cy="79.18" r="4.1"/><circle data-positions="131.70,102.63,276.80,143.16" cx="276.80" cy="143.16" r="4.1"/><circle data-positions="136.75,84.88,232.29,93.45" cx="232.29" cy="93.45" r="4.1"/><circle data-positions="144.98,68.36,276.80,143.16" cx="276.80" cy="143.16" r="4.1"/><circle data-positions="156.10,53.63,213.59,79.18" cx="213.59" cy="79.18" r="4.1"/><circle data-positions="169.74,41.20,276.80,143.16" cx="276.80" cy="143.16" r="4.1"/><circle data-positions="185.43,31.48,302.72,175.07" cx="302.72" cy="175.07" r="4.1"/><circle data-positions="202.63,24.82,283.92,170.37" cx="283.92" cy="170.37" r="4.1"/><circle data-positions="220.77,21.43,286.93,175.93" cx="286.93" cy="175.93" r="4.1"/><circle data-positions="239.23,21.43,281.45,153.33" cx="281.45" cy="153.33" r="4.1"/><circle data-positions="257.37,24.82,283.75,149.75" cx="283.75" cy="149.75" r="4.1"/><circle data-positions="274.57,31.48,266.78,126.46" cx="266.78" cy="126.46" r="4.1"/><circle data-positions="290.26,41.20,298.37,166.95" cx="298.37" cy="166.95" r="4.1"/><circle data-positions="303.90,53.63,264.04,108.06" cx="264.04" cy="108.06" r="4.1"/><circle data-positions="315.02,68.36,281.64,160.67" cx="281.64" cy="160.67" r="4.1"/><circle data-positions="323.25,84.88,319.97,161.22" cx="319.97" cy="161.22" r="4.1"/><circle data-positions="328.30,102.63,325.61,154.92" cx="325.61" cy="154.92" r="4.1"/></g></svg></figure></div><aside class="paper-rail" aria-label="Related publications for Graph Representation Learning"><h4>Related publications</h4><ul><li><a href="https://www.sciencedirect.com/science/article/pii/S0031320324008446" target="_blank" rel="noopener noreferrer">CLDNE<span aria-hidden="true"> ↗</span></a><small>Continual learning · Pattern Recognition, 2025</small></li><li><a href="https://ieeexplore.ieee.org/document/10499709" target="_blank" rel="noopener noreferrer">LongTNE<span aria-hidden="true"> ↗</span></a><small>Temporal dynamics · IEEE TNNLS, 2024</small></li><li><a href="https://ieeexplore.ieee.org/document/9330793" target="_blank" rel="noopener noreferrer">SemNE<span aria-hidden="true"> ↗</span></a><small>Semantic representations · IEEE TKDE, 2021</small></li></ul></aside></article></section>
+<section class="panel" id="awards" aria-labelledby="awards-tab"><h2 class="awards-fallback">Honors and Awards</h2><ul class="award-list"><li><time>2024</time><div><strong>FARE2025 Awards</strong><span>National Institutes of Health (NIH)</span></div></li><li><time>2023</time><div><strong>Excellent Doctoral Dissertation Scholarship</strong><span>Dalian University of Technology (DUT)</span></div></li><li><time>2022</time><div><strong>Outstanding Doctoral Student</strong><span>Dalian University of Technology (DUT)</span></div></li><li><time>2020</time><div><strong>Best Paper Awards</strong><span>Chinese Information Processing Society of China (CHIP)</span></div></li></ul></section>
+</section>
+</main><script>const tabBar = document.querySelector('.switcher');
+const tabs = Array.from(tabBar.querySelectorAll('a'));
+tabBar.setAttribute('role', 'tablist');
+document.querySelectorAll('.awards-fallback, .areas-fallback').forEach(heading => { heading.hidden = true; });
+for (const tab of tabs) {
+  const panel = document.querySelector(tab.hash);
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', panel.id);
+  panel.setAttribute('role', 'tabpanel');
+  panel.tabIndex = 0;
+}
+function selectTab(current) {
+  for (const tab of tabs) {
+    const selected = tab === current;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    document.querySelector(tab.hash).hidden = !selected;
+  }
+}
+function fromLocation() {
+  const target = document.getElementById(location.hash.slice(1));
+  const panel = target && target.closest('.panel');
+  selectTab(tabs.find(tab => panel && tab.hash === '#' + panel.id) || tabs[0]);
+  if (target && panel && target !== panel) target.scrollIntoView({block: 'start'});
+}
+for (const [index, tab] of tabs.entries()) {
+  tab.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    selectTab(tab);
+    if (location.hash !== tab.hash) {
+      try { history.pushState(null, '', tab.hash); }
+      catch { location.hash = tab.hash.slice(1); }
     }
-  </script>
-</head>
-<body onload="showSection('home')">
-
-<!-- Navigation Bar -->
-<div class="navbar">
-  <a id="home-tab" class="tablink active" onclick="showSection('home')">Home</a>
-  <a id="publications-tab" class="tablink" onclick="showSection('publications')">Publications</a>
-  <a id="education-tab" class="tablink" onclick="showSection('education')">Biographical Information</a>
-</div>
-
-<!-- HOME SECTION -->
-<div id="home" class="section active container">
-  <div class="profile-container">
-    <!-- Left column: Profile Image -->
-    <div class="profile-image">
-      <!-- Replace 'photos/mine.jpg' with your actual photo path -->
-      <img src="photos/zhizheng.jpg" alt="Zhizheng Wang" />
-    </div>
-
-    <!-- Middle column: Name, Title, Group, Button -->
-    <div class="profile-info">
-      <h1>Zhizheng Wang, Ph.D.</h1>
-      <h2>Visiting Fellow (Postdoc)</h2>
-      <p><strong>NIH/NLM/DIR</strong><br/>Large Language Models<br/>Knowledge Representation and Reasoning<br/>Data Mining (Network Embedding)</p>
-      <!-- <button class="view-site-btn">VIEW SITE</button> -->
-    </div>
-
-    <!-- Right column: Address, Phone, Email -->
-    <div class="profile-contact">
-      <p>Building 38A, 9S912F<br/>
-        8600 Rockville Pike<br/>
-        Bethesda, MD 20894, USA</p>
-    <!-- <p><strong>Phone:</strong> 301-594-7099</p> -->
-      <p>
-        <!-- Email icon + link -->
-        <img src="icons/email.jpg" alt="Email" class="contact-icon" />
-        <!-- <strong>Email:</strong> -->
-        <a href="mailto:zhizheng.wang@nih.gov">zhizheng.wang@nih.gov</a>
-      </p>
-
-      <p>
-        <!-- LinkedIn icon + link -->
-        <img src="icons/linkedin.jpg" alt="LinkedIn" class="contact-icon" />
-        <a href="https://www.linkedin.com/in/zhizheng-wang-004071310/" target="_blank">LinkedIn</a>
-        <!-- X (Twitter) icon + link -->
-        <img src="icons/x.jpg" alt="X" class="contact-icon" />
-        <a href="https://x.com/Zhizh_wang" target="_blank">Twitter</a>
-      </p>
-      
-    </div>
-  </div>
-
-  <h2>Personal Statement</h2>
-  <p>
-    I hold a Ph.D. in Computer Science, having earned my master's and doctoral degrees from Dalian University of Technology in 2018 and 2023, respectively. 
-    My doctoral research was conducted in the DUTIR lab under the supervision of <strong><a href="https://faculty.dlut.edu.cn/sunyuan/zh_CN/index.htm" target="_blank">Prof. Yuanyuan Sun</a></strong> and <strong><a href="https://faculty.dlut.edu.cn/linhongfei/zh_CN/index.htm" target="_blank">Prof. Hongfei Lin</a></strong>. <br/>
-    Currently, I am a visiting fellow (postdoctoral researcher) at the National Institutes of Health (NIH), working with <strong><a href="https://www.ncbi.nlm.nih.gov/research/bionlp/" target="_blank">Dr. Zhiyong Lu</a></strong>. <br/>
-    My research interests center around <strong>Large Language Models (LLMs)</strong>, <strong>Agentic AI</strong>, <strong>Knowledge Representation and Reasoning (KRR)</strong>, and <strong>Data Mining</strong> (e.g. Network Embedding).
-    My long-term goal is to develop AI-driven computational methods that integrate structural knowledge from diverse resources to advance biomedical knowledge discovery and improve healthcare outcomes. <br/>
-    <br/>
-    <strong>At present, my research topics include</strong>
-  </p>
-  <ul>
-    <li>LLM Agents in Biomedicine (<strong>LLM Application</strong>) <img src="icons/focus.jpg" alt="focus" class="contact-icon"/> </li>
-    <li>Reinforcement Learning in LLMs (<strong>LLM Finetune</strong>) <img src="icons/focus.jpg" alt="focus" class="contact-icon"/> </li>
-    <li>Multi-modal Biomedical Knowledge Graph (<strong>Biomedical KG</strong>)</li>
-    <li>Continual & Incremental Representation Learning (<strong>Continual KR</strong>)</li>
-  </ul>
-
-  <h2>Selected Publications</h2>
-  <ul>
-    <li>Wang Z, Jin Q, Wei CH, Tian S, Lai PT, Zhu Q, Day CP, Ross C, Lu Z. "GeneAgent: self-verification language agent for gene-set analysis using domain databases." <i>Nature Methods</i>, 2025.</li> [<a href="https://www.nature.com/articles/s41592-025-02748-6" target="_blank">Paper</a>] [<a href="https://www.nih.gov/news-events/news-releases/nih-researchers-develop-ai-agent-improves-accuracy-gene-set-analysis-leveraging-expert-curated-databases" target="_blank">News</a>] [<a href="https://github.com/ncbi-nlp/GeneAgent" target="_blank">Code</a>]
-    <li>Wang Z, Day CP, Wei CH, Jin Q, Leaman R, Yang Y, ... & Lu, Z. "Knowledge-guided contextual gene set analysis with large language models." <i>Bioinformatics</i>, 2026.</li> [<a href="https://doi.org/10.1093/bioinformatics/btag214" target="_blank">Paper</a>] 
-    <li>Wang Z, Sun Y, Zhang X, Xu B, Yang Z, Lin H. "Continual learning with high-order experience replay for dynamic network embedding." <i>Pattern Recognition.</i>, 2025.</li> [<a href="https://www.sciencedirect.com/science/article/pii/S0031320324008446" target="_blank">Paper</a>] [<a href="..." target="_blank">Code</a>]
-    <li>Wang Z, Sun Y, Yang Z, Yang L, Lin H. "Temporal Network Embedding Enhanced With Long-Range Dynamics and Self-Supervised Learning." <i>IEEE Transactions on Neural Networks and Learning Systems.</i>, 2024.</li> [<a href="https://ieeexplore.ieee.org/abstract/document/10499709" target="_blank">Paper</a>] [<a href="https://github.com/AllenWangle/LongTNE" target="_blank">Code</a>]
-    <li>Wang Z, Sun Y, Hu X, Zhao J, Yang Z, Lin H. "A semantic network encoder for associated fact prediction." <i>IEEE Transactions on Knowledge and Data Engineering.</i>, 2021.</li> [<a href="https://ieeexplore.ieee.org/abstract/document/9330793" target="_blank">Paper</a>] [<a href="https://github.com/AllenWangle/SemNE" target="_blank">Code</a>]
-  </ul>
-
-  <h2>Honors and Awards</h2>
-  <ul>
-    <li> 2024 – FARE2025 Awards, National Institutes of Health (NIH) </li>
-    <li> 2023 – Excellent Doctoral Dissertation Scholarship, Dalian University of Technology (DUT) </li>
-    <li> 2022 – Outstanding Doctoral Student, Dalian University of Technology (DUT) </li>
-    <li> 2020 – Best Paper Awards, Chinese Information Processing Society of China (CHIP) </li>
-  </ul>
-
-  <!-- <h2>Academic Service</h2>
-  <ul>
-    <li> Reviewer of Journals (part): Nature Methods, TKDE, Bioinformatics, KBS, and JMIR </li>
-    <li> Reviewer of Conferences (part): ACL, EMNLP, CONLING, and BIBM </li>
-  </ul> -->
-  
-<!--   <h2>Vistors</h2>
-  <div style="width: 750px">
-    <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=a&t=tt&d=u4K_ENjFKQjBGC0PhfO4NzqocsoIOKMNmeePzkEMWCA'></script>
-  </div> -->
-</div>
-
-<!-- PUBLICATIONS SECTION -->
-<div id="publications" class="section container">
-  <h1>Publications</h1>
-
-  <h2>Medical Journals</h2>
-  <ul>
-    <li>Wang, et al. "GeneAgent: self-verification language agent for gene set analysis using domain databases." <i>Nature Methods</i>, 2025.</li>
-    <li>Chen, et al. "Benchmarking large language models for biomedical natural language processing applications and recommendations." <i>Nature Communications</i>, 2025.</li>
-    <li>Wei, et al. "PubTator 3.0: an AI-powered literature resource for unlocking biomedical knowledge." <i>Nucleic Acids Res.</i>, 2024.</li>
-    <li>Jin, et al. "Agentmd: Empowering language agents for risk prediction with large-scale clinical tool learning." <i>Nature Communications</i>, 2023.</li>
-    <li>Wang, et al. "Epidemiologic information discovery from open-access COVID-19 case reports via pretrained language model." <i>IScience</i>, 2022.</li>
-    <!-- Add more as needed -->
-  </ul>
-
-  <h2>Computer Science Journals</h2>
-  <ul>
-    <li>Wang, et al. "Knowledge-guided contextual gene set analysis with large language models." <i>Bioinformatics</i>, 2026.</li>
-    <li>Wang, et al. "Continual learning with high-order experience replay for dynamic network embedding." <i>Pattern Recognition</i>, 2025.</li>
-    <li>Wang, et al. "Temporal Network Embedding Enhanced With Long-Range Dynamics and Self-Supervised Learning." <i>IEEE TNNLS</i>, 2024.</li>
-    <li>Wang, et al. "A semantic network encoder for associated fact prediction." <i>IEEE TKDE</i>, 2021.</li>
-    <!-- <li>Fiorini et al., "ToxViz: a web-based text mining tool for assisting bioannotation," <i>Nucleic Acids Res</i>, 2019.</li> -->
-    <!-- Add more as needed -->
-  </ul>
-
-  <h2>Computer Science Conferences</h2>
-  <ul>
-    <li>Ning, et al. "OD-RTE: a one-stage object detection framework for relational triple extraction." <i>ACL (Long Paper)</i>, 2023.</li>
-    <li>Ning, et al. "ODEE: A one-stage object detection framework for overlapping and nested event extraction." <i>IJCAI</i>, 2023.</li>
-    <li>Ning, et al. "Two Languages Are Better than One: Bilingual Enhancement for Chinese Named Entity Recognition." <i>COLING</i>, 2022.</li>
-    <li>Wang, et al. "A Weak Supervised Learning Method for Essential Protein Detection Based on STRING Database and Learning Representation." <i>IEEE BIBM</i>, 2018.</li>
-    <!-- Add more as needed -->
-  </ul>
-
-  A full publication list could be find at <a href="https://scholar.google.com/citations?user=2lyIfFYAAAAJ&hl=en" target="_blank">Google Scholar</a>.
-</div>
-
-<!-- Research SECTION -->
-<div id="education" class="section container">
-  <h1>Biographical Information</h1>
-
-  <h2>Research</h2>
-  <table class="education-table">
-    <thead>
-      <tr>
-        <th>Institution and Location</th>
-        <th>Job Title </th>
-        <th>Start Date </th>
-        <th>Completion Date </th>
-        <th>Department</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>National Institutes of Health</td>
-        <td>Visiting Fellow (Postdoc)</td>
-        <td>09/2023</td>
-        <td>Present</td>
-        <td>National Library of Medicine</td>
-      </tr>
-      <!-- <tr>
-        <td>Dalian University of Technology</td>
-        <td>M.S.</td>
-        <td>09/2016</td>
-        <td>06/2018</td>
-        <td>Computer Science and Technology</td>
-      </tr>
-      <tr>
-        <td>Qingdao University of Technology</td>
-        <td>B.S.</td>
-        <td>09/2012</td>
-        <td>06/2016</td>
-        <td>Computer Science and Technology</td>
-      </tr> -->
-    </tbody>
-  </table>
-
-  <h2>Education</h2>
-  <table class="education-table">
-    <thead>
-      <tr>
-        <th>Institution and Location</th>
-        <th>Degree </th>
-        <th>Start Date </th>
-        <th>Completion Date </th>
-        <th>Field of Study</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Dalian University of Technology</td>
-        <td>Ph.D.</td>
-        <td>09/2018</td>
-        <td>06/2023</td>
-        <td>Computer Science and Technology</td>
-      </tr>
-      <tr>
-        <td>Dalian University of Technology</td>
-        <td>M.S.</td>
-        <td>09/2016</td>
-        <td>06/2018</td>
-        <td>Computer Science and Technology</td>
-      </tr>
-      <tr>
-        <td>Qingdao University of Technology</td>
-        <td>B.S.</td>
-        <td>09/2012</td>
-        <td>06/2016</td>
-        <td>Computer Science and Technology</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-  
-</body>
-</html>
-
-
-
-
-
+    tab.focus({preventScroll:true});
+  });
+  tab.addEventListener('keydown', event => {
+    let next;
+    switch (event.key) {
+      case 'Home': next = tabs[0]; break;
+      case 'End': next = tabs[tabs.length-1]; break;
+      case 'ArrowRight': next = tabs[(index+1) % tabs.length]; break;
+      case 'ArrowLeft': next = tabs[(index+tabs.length-1) % tabs.length]; break;
+      case ' ': next = tab; break;
+      default: return;
+    }
+    event.preventDefault();
+    next.click();
+  });
+}
+window.addEventListener('popstate', fromLocation);
+window.addEventListener('hashchange', fromLocation);
+fromLocation();
+</script><script>// The SVG contains the final embedding so it also works without animation.
+(() => {
+  const figure = document.querySelector('.plate-spectral');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!figure || reduced.matches || !('IntersectionObserver' in window)) return;
+  const nodes = Array.from(figure.querySelectorAll('[data-positions]'), element => ({
+    element, coords: element.dataset.positions.split(',').map(Number)
+  }));
+  const ties = Array.from(figure.querySelectorAll('[data-ends]'), element => ({
+    element, ends: element.dataset.ends.split(',').map(Number)
+  }));
+  function place(t) {
+    const points = nodes.map(({element, coords: [u,v,x,y]}) => {
+      const point = [u + (x-u)*t, v + (y-v)*t];
+      element.setAttribute('cx', point[0]);
+      element.setAttribute('cy', point[1]);
+      return point;
+    });
+    for (const {element, ends:[a,b]} of ties) {
+      element.setAttribute('x1',points[a][0]); element.setAttribute('y1',points[a][1]);
+      element.setAttribute('x2',points[b][0]); element.setAttribute('y2',points[b][1]);
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    if (reduced.matches) return;
+    place(0);
+    const began = performance.now();
+    function frame(now) {
+      const t = reduced.matches ? 1 : Math.min(1, Math.max(0,(now-began-350)/1800));
+      place(t*t*(3-2*t));
+      if (t<1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }, {threshold:0.3});
+  observer.observe(figure);
+})();
+</script></body></html>
